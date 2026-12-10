@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>World Passport Adventure — Countries, Nationalities &amp; Culture (M.1)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Classroom Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">🌍</div>
+        <div>
+          <h1 class="brand-title">World Passport Adventure</h1>
+          <p class="brand-subtitle">Kru.Pao English • Grade 7 (ม.1) • Countries, Nationalities &amp; Culture</p>
+        </div>
+      </div>
+
+      <div class="hud">
+        <div class="hud-pill hud-stamps" title="Passport Stamps Earned">
+          <span class="hud-icon">🛂</span>
+          <span>Stamps: <strong id="hud-stamps">0</strong>/12</span>
+        </div>
+        <div class="hud-pill hud-stars" title="Total Score">
+          <span class="hud-icon">⭐</span>
+          <span>Score: <strong id="hud-score">0</strong></span>
+        </div>
+        <button type="button" id="btn-thai-toggle" class="hud-btn active" aria-pressed="true" title="Toggle Thai hints for students">
+          🇹🇭 TH Hints: <span id="thai-state">ON</span>
+        </button>
+        <button type="button" id="btn-sound-toggle" class="hud-btn active" aria-pressed="true" title="Toggle sound effects">
+          🔊 Sound: <span id="sound-state">ON</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Navigation Tabs -->
+    <nav class="mode-nav" aria-label="Learning modes">
+      <button type="button" class="nav-tab active" data-mode="study">
+        <span class="tab-emoji">📚</span>
+        <span class="tab-text">
+          <strong>Study Cards</strong>
+          <small>คำศัพท์ &amp; ฝึกออกเสียง</small>
+        </span>
+      </button>
+      <button type="button" class="nav-tab" data-mode="match">
+        <span class="tab-emoji">🧩</span>
+        <span class="tab-text">
+          <strong>Match Games</strong>
+          <small>จับคู่ประเทศ–สัญชาติ</small>
+        </span>
+      </button>
+      <button type="button" class="nav-tab" data-mode="culture">
+        <span class="tab-emoji">🗺️</span>
+        <span class="tab-text">
+          <strong>Culture Explorer</strong>
+          <small>สำรวจวัฒนธรรมรอบโลก</small>
+        </span>
+      </button>
+      <button type="button" class="nav-tab" data-mode="quiz">
+        <span class="tab-emoji">🏆</span>
+        <span class="tab-text">
+          <strong>Challenge Quiz</strong>
+          <small>ควิซประโยค &amp; วัฒนธรรม</small>
+        </span>
+      </button>
+      <button type="button" class="nav-tab" data-mode="passport">
+        <span class="tab-emoji">🛂</span>
+        <span class="tab-text">
+          <strong>My Passport</strong>
+          <small>สมุดสะสมตราประทับ</small>
+        </span>
+      </button>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="main-stage">
+      <!-- MODE 1: STUDY CARDS -->
+      <section id="mode-study" class="mode-panel active" aria-labelledby="study-heading">
+        <div class="panel-header">
+          <div>
+            <h2 id="study-heading">Country &amp; Nationality Flashcards</h2>
+            <p class="panel-desc">
+              Click any card to listen to pronunciation and see the grammar pattern.
+              <span class="th-hint">คลิกที่การ์ดเพื่อฟังเสียงอ่าน และสังเกตการเติมคำลงท้ายสัญชาติ</span>
+            </p>
+          </div>
+          <div class="filter-bar" role="group" aria-label="Filter by nationality ending">
+            <button type="button" class="filter-chip active" data-filter="all">All (12)</button>
+            <button type="button" class="filter-chip" data-filter="-ian / -an">-ian / -an</button>
+            <button type="button" class="filter-chip" data-filter="-ese">-ese</button>
+            <button type="button" class="filter-chip" data-filter="-ish / -ch">-ish / -ch</button>
+            <button type="button" class="filter-chip" data-filter="irregular">Other</button>
+          </div>
+        </div>
+
+        <div class="grammar-banner">
+          <span class="grammar-badge">Key Sentence (ม.1)</span>
+          <span class="grammar-formula">
+            <strong>Where are you from?</strong> → I'm from <em>[Country]</em>. I'm <em>[Nationality]</em>.
+          </span>
+          <button type="button" id="btn-speak-dialogue" class="mini-speak-btn">🔊 Listen</button>
+        </div>
+
+        <div id="study-grid" class="study-grid"></div>
+      </section>
+
+      <!-- MODE 2: MATCH GAMES -->
+      <section id="mode-match" class="mode-panel" aria-labelledby="match-heading">
+        <div class="panel-header">
+          <div>
+            <h2 id="match-heading">Match Countries &amp; Nationalities</h2>
+            <p class="panel-desc">
+              Match each country with its correct nationality to earn stars and unlock stamps!
+              <span class="th-hint">จับคู่ชื่อประเทศกับสัญชาติให้ถูกต้องเพื่อรับดาวและปลดล็อกตราประทับ</span>
+            </p>
+          </div>
+          <div class="submode-switch">
+            <button type="button" class="submode-btn active" data-match-type="pair">⚡ Tap &amp; Pair</button>
+            <button type="button" class="submode-btn" data-match-type="memory">🃏 Memory Flip</button>
+            <button type="button" id="btn-new-match" class="action-btn">🔄 New Round</button>
+          </div>
+        </div>
+
+        <div class="match-stats-bar">
+          <div class="stat-chip">⏱️ Time: <strong id="match-timer">00:00</strong></div>
+          <div class="stat-chip">🔥 Streak: <strong id="match-streak">0</strong></div>
+          <div class="stat-chip">✅ Matched: <strong id="match-progress">0/6</strong></div>
+          <div class="stat-chip">🎯 Moves: <strong id="match-moves">0</strong></div>
+        </div>
+
+        <div id="match-feedback" class="feedback-banner" aria-live="polite">
+          Select a <strong>Country</strong> and its matching <strong>Nationality</strong>!
+          <span class="th-hint">เลือกชื่อประเทศ แล้วจับคู่กับคำศัพท์สัญชาติที่ตรงกัน</span>
+        </div>
+
+        <div id="match-board" class="match-board"></div>
+      </section>
+
+      <!-- MODE 3: CULTURE EXPLORER -->
+      <section id="mode-culture" class="mode-panel" aria-labelledby="culture-heading">
+        <div class="panel-header">
+          <div>
+            <h2 id="culture-heading">World Culture Explorer</h2>
+            <p class="panel-desc">
+              Click a pin on the map or select a country below to discover food, greetings, landmarks, and etiquette!
+              <span class="th-hint">กดหมุดบนแผนที่หรือเลือกธงชาติเพื่อเรียนรู้วัฒนธรรม อาหาร คำทักทาย และมารยาทของแต่ละประเทศ</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="culture-layout">
+          <!-- Interactive SVG World Map -->
+          <div class="map-card">
+            <div class="map-header">
+              <span>🌐 Interactive World Map</span>
+              <span class="map-legend"><span class="dot-explored"></span> Explored &nbsp; <span class="dot-unexplored"></span> New</span>
+            </div>
+            <div class="world-map-wrap" id="world-map-wrap">
+              <svg viewBox="0 0 1000 500" class="world-map-svg" role="img" aria-label="Interactive world map with country pins">
+                <defs>
+                  <linearGradient id="oceanGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#dff3ff" />
+                    <stop offset="100%" stop-color="#c3e6ff" />
+                  </linearGradient>
+                </defs>
+                <rect width="1000" height="500" rx="18" fill="url(#oceanGrad)" />
+                <!-- Stylized Continents -->
+                <!-- North America -->
+                <path class="continent" d="M85,75 L250,60 L300,115 L270,185 L215,215 L195,255 L155,245 L130,195 L95,155 Z" />
+                <!-- South America -->
+                <path class="continent" d="M225,268 L305,275 L345,335 L315,415 L265,455 L240,415 L235,345 Z" />
+                <!-- Europe -->
+                <path class="continent" d="M445,80 L555,70 L585,115 L550,175 L465,175 L440,145 Z" />
+                <!-- Africa -->
+                <path class="continent" d="M455,195 L560,190 L605,250 L580,355 L525,405 L485,345 L445,275 Z" />
+                <!-- Asia -->
+                <path class="continent" d="M565,75 L825,70 L875,140 L840,235 L765,265 L695,255 L615,215 L570,165 Z" />
+                <!-- Oceania / Australia -->
+                <path class="continent" d="M760,320 L875,315 L900,385 L845,425 L770,400 Z" />
+
+                <!-- Equator subtle dashed line -->
+                <line x1="20" y1="265" x2="980" y2="265" stroke="#8dc2e6" stroke-width="1.5" stroke-dasharray="6 6" />
+              </svg>
+              <div id="map-pins-layer" class="map-pins-layer"></div>
+            </div>
+
+            <div id="culture-country-strip" class="culture-strip"></div>
+          </div>
+
+          <!-- Country Culture Detail Card -->
+          <article id="culture-detail" class="culture-detail-card" aria-live="polite"></article>
+        </div>
+      </section>
+
+      <!-- MODE 4: CHALLENGE QUIZ -->
+      <section id="mode-quiz" class="mode-panel" aria-labelledby="quiz-heading">
+        <div class="panel-header">
+          <div>
+            <h2 id="quiz-heading">Global Culture &amp; Grammar Challenge</h2>
+            <p class="panel-desc">
+              Test your skills with 10 questions on nationalities, sentences, and world cultures!
+              <span class="th-hint">ทดสอบความรู้ 10 ข้อ ทั้งเรื่องสัญชาติ การแต่งประโยค และวัฒนธรรมรอบโลก</span>
+            </p>
+          </div>
+          <div class="quiz-controls">
+            <select id="quiz-topic-select" class="topic-select" aria-label="Quiz focus">
+              <option value="mixed">🎯 Mixed Challenge (All Topics)</option>
+              <option value="grammar">📝 Country &amp; Nationality Grammar</option>
+              <option value="culture">🌏 World Culture Trivia</option>
+            </select>
+            <button type="button" id="btn-start-quiz" class="action-btn">🚀 Start New Quiz</button>
+          </div>
+        </div>
+
+        <div id="quiz-container" class="quiz-container"></div>
+      </section>
+
+      <!-- MODE 5: MY PASSPORT -->
+      <section id="mode-passport" class="mode-panel" aria-labelledby="passport-heading">
+        <div class="panel-header">
+          <div>
+            <h2 id="passport-heading">My World Passport</h2>
+            <p class="panel-desc">
+              Complete Match Games or explore Culture Cards to collect all 12 country stamps!
+              <span class="th-hint">สะสมตราประทับให้ครบทั้ง 12 ประเทศ โดยเล่นเกมจับคู่ หรือสำรวจวัฒนธรรมและตอบคำถามให้ผ่าน</span>
+            </p>
+          </div>
+          <div class="passport-actions">
+            <button type="button" id="btn-reset-progress" class="danger-outline-btn">🗑️ Reset Progress</button>
+          </div>
+        </div>
+
+        <div class="passport-book">
+          <div class="passport-cover-info">
+            <div class="passport-emblem">🛂</div>
+            <div class="passport-student-fields">
+              <label for="student-name-input">Student Name / Class (ชื่อนักเรียน / ห้อง):</label>
+              <input id="student-name-input" type="text" maxlength="40" placeholder="e.g., M.1/1 - Somchai" />
+            </div>
+            <div class="passport-summary-stats">
+              <div><strong id="passport-stamp-count">0 / 12</strong><span>Stamps Collected</span></div>
+              <div><strong id="passport-rank">Explorer Novice</strong><span>Traveler Rank</span></div>
+            </div>
+          </div>
+
+          <div id="passport-stamps-grid" class="passport-stamps-grid"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
